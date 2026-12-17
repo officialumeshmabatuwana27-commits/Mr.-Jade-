@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Jade — Admin Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --danger: #ef4444; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    header {
+      background: #020617; border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand small { color: var(--muted); display: block; font-size: 12px; }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
+
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0f172a; color: var(--text); font-size: 14px; margin-bottom: 10px; font-family: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+
+    button {
+      padding: 9px 15px; border-radius: 10px; border: none; font-weight: 600;
+      cursor: pointer; font-size: 13px; transition: opacity .15s;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-primary { background: var(--accent); color: #022c22; }
+    .btn-secondary { background: #334155; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); color: #1e293b; }
+
+    .item {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; background: #064e3b; color: #6ee7b7;
+    }
+    .badge.pending { background: #78350f; color: #fde68a; }
+    .item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .qr-box {
+      background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin: 10px 0;
+    }
+    .qr-box img { display: block; width: 200px; height: 200px; }
+
+    #login-screen {
+      max-width: 380px; margin: 100px auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px; text-align: center;
+    }
+    #login-screen img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--accent); margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; background: #065f46; color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; display: none; z-index: 9999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div id="login-screen">
+  <img src="/ai-face.png" alt="Mr. Jade" />
+  <h2 style="margin:0 0 6px;">Mr. Jade Admin Portal</h2>
+  <p class="muted" style="margin-bottom:18px;">Sign in to manage knowledge and memory</p>
+  <input type="password" id="login-pass" placeholder="Admin Password (default: admin123)" />
+  <button class="btn-primary" style="width:100%;" onclick="login()">Login</button>
+  <p id="login-err" style="color:#f87171;font-size:13px;margin-top:10px;"></p>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="brand">
+      <img src="/ai-face.png" alt="Mr. Jade" />
+      <div>
+        <h1>Mr. Jade — Admin Portal</h1>
+        <small>Knowledge, Prices, Learned Memory, WhatsApp & GitHub Sync</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <a href="/" style="color:#a7f3d0;text-decoration:none;font-size:14px;align-self:center;">🌐 Website View</a>
+      <button class="btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <!-- Left Column -->
+      <div>
+        <!-- Add / Edit Knowledge -->
+        <div class="card">
+          <h2>
+            <span>📚 Knowledge Base &amp; Pricing</span>
+          </h2>
+          <p class="muted" style="margin-top:0;">Add or update price changes, new services, and frequently asked questions here.</p>
+          <input type="hidden" id="edit-id" />
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
+            <input type="text" id="k-category" placeholder="Category (e.g. Pricing)" value="General" />
+            <input type="text" id="k-topic" placeholder="Topic (e.g. Package A Price)" />
+          </div>
+          <textarea id="k-content" placeholder="Details / Answer (in Sinhala, Singlish, or English)..."></textarea>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-primary" id="k-save-btn" onclick="saveKnowledge()">+ Add Knowledge</button>
+            <button class="btn-secondary hidden" id="k-cancel-btn" onclick="cancelEdit()">Cancel Edit</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+          <input type="text" id="k-search" placeholder="🔍 Search knowledge..." oninput="renderKnowledge()" />
+          <div id="knowledge-list"></div>
+        </div>
+
+        <!-- Learned Memories -->
+        <div class="card">
+          <h2>🧠 Learned Memories</h2>
+          <p class="muted" style="margin-top:0;">New facts shared by users in chats appear here. Once approved, the bot remembers them permanently.</p>
+          <div id="memory-list"></div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- WhatsApp Status -->
+        <div class="card">
+          <h2>📱 WhatsApp Connection</h2>
+          <div id="wa-status-area" class="muted">Checking status...</div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn-secondary" onclick="waReconnect()">Reconnect</button>
+            <button class="btn-danger" onclick="waLogout()">Disconnect / New QR</button>
+          </div>
+        </div>
+
+        <!-- GitHub Sync -->
+        <div class="card">
+          <h2>🐙 GitHub Memory Sync</h2>
+          <div id="gh-status-area" class="muted">Loading...</div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="ghPush()">⬆️ Push to GitHub</button>
+            <button class="btn-secondary" onclick="ghPull()">⬇️ Pull from GitHub</button>
+          </div>
+        </div>
+
+        <!-- Bot Profile -->
+        <div class="card">
+          <h2>🤖 Bot Profile</h2>
+          <label class="muted">Bot Name</label>
+          <input type="text" id="p-name" />
+          <label class="muted">Personality</label>
+          <textarea id="p-personality"></textarea>
+          <label class="muted">Business / Context Info</label>
+          <textarea id="p-business"></textarea>
+          <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <!-- Quick Test -->
+        <div class="card">
+          <h2>⚡ Quick Bot Test</h2>
+          <input type="text" id="test-input" placeholder="Test in Sinhala / Singlish / English..." />
+          <button class="btn-primary" onclick="testBot()">Send Test</button>
+          <div id="test-output" class="item" style="margin-top:10px;display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  let adminPass = sessionStorage.getItem('jade_admin_pass') || '';
+  let stateData = { memory: { knowledge: [], learnedMemories: [], botProfile: {} } };
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => (el.style.display = 'none'), 3000);
+  }
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, {
+      ...opts,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': adminPass,
+        ...(opts.headers || {})
+      }
+    });
+    if (res.status === 401) {
+      sessionStorage.removeItem('jade_admin_pass');
+      location.reload();
+    }
+    return res.json();
+  }
+
+  async function login() {
+    const pass = document.getElementById('login-pass').value;
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pass })
+    });
+    if (res.ok) {
+      adminPass = pass;
+      sessionStorage.setItem('jade_admin_pass', pass);
+      showApp();
+    } else {
+      document.getElementById('login-err').textContent = 'Wrong password!';
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem('jade_admin_pass');
+    location.reload();
+  }
+
+  async function showApp() {
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    await loadState();
+    setInterval(refreshWhatsApp, 4000);
+  }
+
+  async function loadState() {
+    stateData = await api('/api/admin/state');
+    const p = stateData.memory.botProfile || {};
+    document.getElementById('p-name').value = p.name || '';
+    document.getElementById('p-personality').value = p.personality || '';
+    document.getElementById('p-business').value = p.businessInfo || '';
+    renderKnowledge();
+    renderMemories();
+    renderGitHub();
+    renderWhatsApp(stateData.whatsapp);
+  }
+
+  function renderKnowledge() {
+    const q = (document.getElementById('k-search').value || '').toLowerCase();
+    const list = (stateData.memory.knowledge || []).filter(
+      (k) =>
+        k.topic.toLowerCase().includes(q) ||
+        k.content.toLowerCase().includes(q) ||
+        (k.category || '').toLowerCase().includes(q)
+    );
+    const el = document.getElementById('knowledge-list');
+    if (!list.length) {
+      el.innerHTML = '<p class="muted">No knowledge items found.</p>';
+      return;
+    }
+    el.innerHTML = list
+      .map(
+        (k) => `
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="badge">${escapeHtml(k.category || 'General')}</span>
+            <strong style="margin-left:6px;">${escapeHtml(k.topic)}</strong>
+          </div>
+          <div class="item-actions">
+            <button class="btn-secondary" onclick="editKnowledge('${k.id}')">Edit</button>
+            <button class="btn-danger" onclick="deleteKnowledge('${k.id}')">Delete</button>
+          </div>
+        </div>
+        <div style="font-size:14px;white-space:pre-wrap;color:#cbd5e1;">${escapeHtml(k.content)}</div>
+      </div>`
+      )
+      .join('');
+  }
+
+  function renderMemories() {
+    const list = stateData.memory.learnedMemories || [];
+    const el = document.getElementById('memory-list');
+    if (!list.length) {
+      el.innerHTML = '<p class="muted">No learned memories yet.</p>';
+      return;
+    }
+    el.innerHTML = list
+      .map(
+        (m) => `
+      <div class="item">
+        <div class="item-head">
+          <div>
+            <span class="badge ${m.status === 'pending' ? 'pending' : ''}">${m.status.toUpperCase()}</span>
+            <span class="muted" style="margin-left:6px;">via ${m.source}</span>
+          </div>
+          <div class="item-actions">
+            ${
+              m.status !== 'approved'
+                ? `<button class="btn-primary" onclick="approveMemory('${m.id}')">Approve</button>`
+                : ''
+            }
+            <button class="btn-danger" onclick="deleteMemory('${m.id}')">Delete</button>
+          </div>
+        </div>
+        <div style="font-size:14px;color:#e2e8f0;">${escapeHtml(m.fact)}</div>
+      </div>`
+      )
+      .join('');
+  }
+
+  function renderGitHub() {
+    const gh = stateData.github || {};
+    const last = stateData.memory.lastSyncedAt
+      ? new Date(stateData.memory.lastSyncedAt).toLocaleString()
+      : 'Never';
+    document.getElementById('gh-status-area').innerHTML = gh.configured
+      ? `<p style="margin:0;color:#6ee7b7;">✅ Connected: <strong>${gh.owner}/${gh.repo}</strong> (${gh.branch})</p>
+         <p class="muted" style="margin:6px 0 0;">File: ${gh.filePath}<br/>Last Synced: ${last}</p>`
+      : `<p style="margin:0;color:#fde68a;">⚠️ GitHub not configured in <code>.env</code> yet. Memory is saved locally in <code>data/knowledge.json</code>.</p>`;
+  }
+
+  function renderWhatsApp(wa) {
+    const el = document.getElementById('wa-status-area');
+    if (!wa) return;
+    if (wa.status === 'connected') {
+      el.innerHTML = `<p style="color:#6ee7b7;margin:0;">✅ Connected (+${wa.phoneNumber || 'WhatsApp'})</p>`;
+    } else if (wa.status === 'qr_ready' && wa.qrDataUrl) {
+      el.innerHTML = `<p style="color:#fde68a;margin:0;">📷 Scan this QR Code from WhatsApp Linked Devices:</p>
+        <div class="qr-box"><img src="${wa.qrDataUrl}" alt="WhatsApp QR" /></div>`;
+    } else {
+      el.innerHTML = `<p style="margin:0;">Status: <strong>${wa.status}</strong></p>`;
+    }
+  }
+
+  async function refreshWhatsApp() {
+    if (!adminPass) return;
+    const wa = await api('/api/admin/whatsapp/status');
+    renderWhatsApp(wa);
+  }
+
+  async function saveKnowledge() {
+    const id = document.getElementById('edit-id').value;
+    const category = document.getElementById('k-category').value;
+    const topic = document.getElementById('k-topic').value;
+    const content = document.getElementById('k-content').value;
+    if (!topic.trim() || !content.trim()) return alert('Topic and content are required!');
+
+    if (id) {
+      await api(`/api/admin/knowledge/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ category, topic, content })
+      });
+      toast('Knowledge updated & synced!');
+      cancelEdit();
+    } else {
+      await api('/api/admin/knowledge', {
+        method: 'POST',
+        body: JSON.stringify({ category, topic, content })
+      });
+      toast('Knowledge added & synced!');
+      document.getElementById('k-topic').value = '';
+      document.getElementById('k-content').value = '';
+    }
+    await loadState();
+  }
+
+  function editKnowledge(id) {
+    const item = (stateData.memory.knowledge || []).find((k) => k.id === id);
+    if (!item) return;
+    document.getElementById('edit-id').value = item.id;
+    document.getElementById('k-category').value = item.category || 'General';
+    document.getElementById('k-topic').value = item.topic;
+    document.getElementById('k-content').value = item.content;
+    document.getElementById('k-save-btn').textContent = '💾 Update Knowledge';
+    document.getElementById('k-cancel-btn').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    document.getElementById('edit-id').value = '';
+    document.getElementById('k-topic').value = '';
+    document.getElementById('k-content').value = '';
+    document.getElementById('k-save-btn').textContent = '+ Add Knowledge';
+    document.getElementById('k-cancel-btn').classList.add('hidden');
+  }
+
+  async function deleteKnowledge(id) {
+    if (!confirm('Delete this knowledge item?')) return;
+    await api(`/api/admin/knowledge/${id}`, { method: 'DELETE' });
+    toast('Deleted!');
+    await loadState();
+  }
+
+  async function approveMemory(id) {
+    await api(`/api/admin/memories/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ status: 'approved' })
+    });
+    toast('Memory approved!');
+    await loadState();
+  }
+
+  async function deleteMemory(id) {
+    await api(`/api/admin/memories/${id}`, { method: 'DELETE' });
+    toast('Memory removed!');
+    await loadState();
+  }
+
+  async function saveProfile() {
+    await api('/api/admin/profile', {
+      method: 'PUT',
+      body: JSON.stringify({
+        name: document.getElementById('p-name').value,
+        personality: document.getElementById('p-personality').value,
+        businessInfo: document.getElementById('p-business').value
+      })
+    });
+    toast('Profile saved!');
+    await loadState();
+  }
+
+  async function ghPush() {
+    const res = await api('/api/admin/github/push', { method: 'POST' });
+    toast(res.ok && res.result?.synced ? 'Pushed to GitHub!' : res.error || res.result?.reason);
+    await loadState();
+  }
+
+  async function ghPull() {
+    const res = await api('/api/admin/github/pull', { method: 'POST' });
+    toast(res.ok && res.result?.synced ? 'Pulled from GitHub!' : res.error || res.result?.reason);
+    await loadState();
+  }
+
+  async function waReconnect() {
+    await api('/api/admin/whatsapp/reconnect', { method: 'POST' });
+    toast('Reconnecting WhatsApp...');
+  }
+
+  async function waLogout() {
+    if (!confirm('Disconnect current WhatsApp session?')) return;
+    await api('/api/admin/whatsapp/logout', { method: 'POST' });
+    toast('Disconnected. Generating new QR...');
+  }
+
+  async function testBot() {
+    const msg = document.getElementById('test-input').value.trim();
+    if (!msg) return;
+    const out = document.getElementById('test-output');
+    out.style.display = 'block';
+    out.textContent = 'Thinking...';
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg, sessionId: 'admin_test' })
+    }).then((r) => r.json());
+    out.textContent = res.reply || 'No reply';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  if (adminPass) showApp();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "jade-ai-bot",
+  "version": "1.0.0",
+  "description": "Multilingual (Sinhala, Singlish, English) AI Bot for WhatsApp & Website with GitHub Memory & Admin Portal",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@whiskeysockets/baileys": "^6.7.16",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

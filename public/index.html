@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Jade — AI Support Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 720px; width: 100%; background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 24px;
+      padding: 36px; box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+    }
+    .hero { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .hero img {
+      width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #10b981; box-shadow: 0 0 25px rgba(16,185,129,0.4);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { color: #a7f3d0; font-size: 15px; margin: 0; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin: 28px 0;
+    }
+    .feat {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px;
+    }
+    .feat strong { display: block; color: #34d399; margin-bottom: 4px; font-size: 14px; }
+    .feat span { font-size: 13px; color: #cbd5e1; }
+    .code-box {
+      background: #020617; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 14px; font-family: Consolas, monospace; font-size: 13px;
+      color: #38bdf8; overflow-x: auto; margin-top: 12px;
+    }
+    .actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn-primary { background: #10b981; color: #022c22; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <img src="/ai-face.png" alt="Mr. Jade" />
+      <div>
+        <h1>Mr. Jade</h1>
+        <p class="subtitle">WhatsApp &amp; Website AI Support Assistant</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <strong>🗣️ Natural Conversations</strong>
+        <span>Understands and replies naturally to customer questions.</span>
+      </div>
+      <div class="feat">
+        <strong>💬 WhatsApp + Website</strong>
+        <span>Answers from one unified knowledge base across both channels.</span>
+      </div>
+      <div class="feat">
+        <strong>🧠 GitHub Memory</strong>
+        <span>Stores learned facts and knowledge safely in GitHub.</span>
+      </div>
+    </div>
+
+    <div>
+      <strong style="font-size:14px;">Embed Chat Widget on Your Website:</strong>
+      <div class="code-box">&lt;script src="http://localhost:3000/widget.js" data-server="http://localhost:3000"&gt;&lt;/script&gt;</div>
+    </div>
+
+    <div class="actions">
+      <a href="/admin" class="btn btn-primary">🛠️ Open Admin Portal</a>
+      <button onclick="document.getElementById('jade-widget-btn').click()" class="btn btn-secondary" style="cursor:pointer;">💬 Test Chat Widget</button>
+    </div>
+  </div>
+
+  <script src="/widget.js"></script>
+</body>
+</html>
