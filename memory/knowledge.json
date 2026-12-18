@@ -25,7 +25,7 @@
     {
       "id": "k_1797566414188",
       "category": "Pricing",
-      "topic": "Gold Package",
+      "topic": "Price List",
       "content": "See attached price sheet.",
       "attachments": [
         {
@@ -37,7 +37,7 @@
           "extractedText": "Package Gold = Rs. 15,000"
         }
       ],
-      "updatedAt": "2026-12-18T04:00:14.188Z"
+      "updatedAt": "2026-12-18T04:23:05.601Z"
     },
     {
       "id": "k_welcome",
@@ -48,5 +48,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T04:07:43.206Z"
+  "lastSyncedAt": "2026-12-18T04:23:05.909Z"
 }
