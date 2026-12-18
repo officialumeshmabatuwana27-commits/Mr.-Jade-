@@ -6,6 +6,31 @@
   },
   "knowledge": [
     {
+      "id": "k_1797584335012",
+      "category": "Samples",
+      "topic": "Masoguard All In One - Samples",
+      "content": "These are the masoguard sample photos. Send these photos only asked, Masoguard sample images.",
+      "attachments": [
+        {
+          "id": "att_1797584259353",
+          "originalName": "WhatsApp Image 2026-12-08 at 19.36.54.jpeg",
+          "storedName": "1797584256276_WhatsApp_Image_2026-12-08_at_19.36.54.jpeg",
+          "mimeType": "image/jpeg",
+          "size": 115278,
+          "extractedText": "No text, prices, product names, specifications, contact details, or facts were found in the image."
+        },
+        {
+          "id": "att_1797584270176",
+          "originalName": "WhatsApp Image 2026-01-12 at 6.53.34 PM.jpeg",
+          "storedName": "1797584265250_WhatsApp_Image_2026-01-12_at_6.53.34_PM.jpeg",
+          "mimeType": "image/jpeg",
+          "size": 146788,
+          "extractedText": "Based on the image provided, there is no text, prices, product names, specifications, contact details, or factual information present. The image only shows a wooden handrail with black metal balusters on a balcony."
+        }
+      ],
+      "updatedAt": "2026-12-18T08:58:55.012Z"
+    },
+    {
       "id": "k_1797574253886",
       "category": "Instructions",
       "topic": "Instructions",
@@ -22,5 +47,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T08:56:50.051Z"
+  "lastSyncedAt": "2026-12-18T08:58:55.330Z"
 }
