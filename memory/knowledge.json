@@ -104,6 +104,13 @@
   ],
   "learnedMemories": [
     {
+      "id": "m_1797586870352",
+      "fact": "Sales Lead - Umesh, 0711684573, Battaramulla, Cement door frame 100 feet wood look Masoguard All In One",
+      "source": "whatsapp",
+      "status": "pending",
+      "createdAt": "2026-12-18T09:41:10.352Z"
+    },
+    {
       "id": "m_1797586824505",
       "fact": "Sales Lead - Name: Umesh, Phone: 0711684573, Location: Battaramulla, Requirement: 100 feet cement door frame with wood look finish, Masoguard All In One",
       "source": "whatsapp",
@@ -125,5 +132,5 @@
       "createdAt": "2026-12-18T09:39:05.028Z"
     }
   ],
-  "lastSyncedAt": "2026-12-18T09:40:24.854Z"
+  "lastSyncedAt": "2026-12-18T09:41:10.723Z"
 }
