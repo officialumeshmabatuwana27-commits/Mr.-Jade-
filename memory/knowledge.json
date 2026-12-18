@@ -132,13 +132,20 @@
       "createdAt": "2026-12-18T09:39:05.028Z"
     }
   ],
-  "lastSyncedAt": "2026-12-18T10:07:31.255Z",
+  "lastSyncedAt": "2026-12-18T10:07:33.968Z",
   "salesReps": [
     {
       "id": "rep_1797588450906",
       "name": "Kamal",
       "phone": "0771111111",
       "area": "Colombo, Gampaha",
+      "active": true
+    },
+    {
+      "id": "rep_1797588453259",
+      "name": "Nimal",
+      "phone": "0772222222",
+      "area": "Kandy, Matale",
       "active": true
     }
   ]
