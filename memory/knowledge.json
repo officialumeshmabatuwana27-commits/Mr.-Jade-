@@ -6,6 +6,14 @@
   },
   "knowledge": [
     {
+      "id": "k_1797584812161",
+      "category": "Jade Profile",
+      "topic": "Introduction",
+      "content": "Our company name is Jade Coatings (PVT) Ltd. And our brand name is Jade. We are not JAT Holdings. JAT is our compettitor. If someone asked, Is this JAT, you must say, No we are Jade Coatings (PVT) LTD. We are only doing waterbased solutions.",
+      "attachments": [],
+      "updatedAt": "2026-12-18T09:06:52.161Z"
+    },
+    {
       "id": "k_1797584335012",
       "category": "Samples",
       "topic": "Masoguard All In One - Samples",
@@ -47,5 +55,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T08:58:55.330Z"
+  "lastSyncedAt": "2026-12-18T09:06:52.477Z"
 }
