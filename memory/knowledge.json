@@ -6,23 +6,6 @@
   },
   "knowledge": [
     {
-      "id": "k_1797582756776",
-      "category": "Samples",
-      "topic": "Paint Sample Photo",
-      "content": "This is our sample paint photo.",
-      "attachments": [
-        {
-          "id": "att_1797582756329",
-          "originalName": "sample_paint.png",
-          "storedName": "1797582754911_sample_paint.png",
-          "mimeType": "image/png",
-          "size": 204925,
-          "extractedText": "Based on the image provided, here is the text and key details found:\n\n* **Brand/Logo Text:** \"Jade\" (in green)\n* **Tagline:** \"The Correct Touch\""
-        }
-      ],
-      "updatedAt": "2026-12-18T08:32:36.776Z"
-    },
-    {
       "id": "k_1797574253886",
       "category": "Instructions",
       "topic": "Instructions",
@@ -56,5 +39,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T08:56:21.251Z"
+  "lastSyncedAt": "2026-12-18T08:56:38.891Z"
 }
