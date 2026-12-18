@@ -6,6 +6,23 @@
   },
   "knowledge": [
     {
+      "id": "k_1797566862908",
+      "category": "Samples",
+      "topic": "Sample Product Photo",
+      "content": "Here is our sample product photo.",
+      "attachments": [
+        {
+          "id": "att_1797566862447",
+          "originalName": "sample_product.png",
+          "storedName": "1797566860157_sample_product.png",
+          "mimeType": "image/png",
+          "size": 204925,
+          "extractedText": "[Attached file: sample_product.png (extraction note: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}})]"
+        }
+      ],
+      "updatedAt": "2026-12-18T04:07:42.908Z"
+    },
+    {
       "id": "k_1797566414188",
       "category": "Pricing",
       "topic": "Gold Package",
@@ -31,5 +48,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T04:00:14.515Z"
+  "lastSyncedAt": "2026-12-18T04:07:43.206Z"
 }
