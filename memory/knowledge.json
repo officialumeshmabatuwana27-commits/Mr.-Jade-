@@ -6,6 +6,23 @@
   },
   "knowledge": [
     {
+      "id": "k_1797566414188",
+      "category": "Pricing",
+      "topic": "Gold Package",
+      "content": "See attached price sheet.",
+      "attachments": [
+        {
+          "id": "att_1797566413704",
+          "originalName": "prices.txt",
+          "storedName": "1797566413701_prices.txt",
+          "mimeType": "text/plain",
+          "size": 25,
+          "extractedText": "Package Gold = Rs. 15,000"
+        }
+      ],
+      "updatedAt": "2026-12-18T04:00:14.188Z"
+    },
+    {
       "id": "k_welcome",
       "category": "General",
       "topic": "Introduction",
@@ -14,5 +31,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T03:27:23.368Z"
+  "lastSyncedAt": "2026-12-18T04:00:14.515Z"
 }
