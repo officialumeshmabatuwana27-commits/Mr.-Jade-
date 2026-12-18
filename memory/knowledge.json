@@ -14,23 +14,6 @@
       "updatedAt": "2026-12-18T06:10:53.886Z"
     },
     {
-      "id": "k_1797566862908",
-      "category": "Samples",
-      "topic": "Sample Product Photo",
-      "content": "Here is our sample product photo.",
-      "attachments": [
-        {
-          "id": "att_1797566862447",
-          "originalName": "sample_product.png",
-          "storedName": "1797566860157_sample_product.png",
-          "mimeType": "image/png",
-          "size": 204925,
-          "extractedText": "[Attached file: sample_product.png (extraction note: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}})]"
-        }
-      ],
-      "updatedAt": "2026-12-18T04:07:42.908Z"
-    },
-    {
       "id": "k_welcome",
       "category": "General",
       "topic": "Introduction",
@@ -39,5 +22,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T08:56:38.891Z"
+  "lastSyncedAt": "2026-12-18T08:56:50.051Z"
 }
