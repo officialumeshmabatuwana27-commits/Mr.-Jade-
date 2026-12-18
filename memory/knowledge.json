@@ -132,5 +132,14 @@
       "createdAt": "2026-12-18T09:39:05.028Z"
     }
   ],
-  "lastSyncedAt": "2026-12-18T09:58:31.667Z"
+  "lastSyncedAt": "2026-12-18T10:07:31.255Z",
+  "salesReps": [
+    {
+      "id": "rep_1797588450906",
+      "name": "Kamal",
+      "phone": "0771111111",
+      "area": "Colombo, Gampaha",
+      "active": true
+    }
+  ]
 }
