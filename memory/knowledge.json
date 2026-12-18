@@ -23,31 +23,6 @@
       "updatedAt": "2026-12-18T08:32:36.776Z"
     },
     {
-      "id": "k_1797582484544",
-      "category": "Samples",
-      "topic": "Woodshield All In One - Samples",
-      "content": "If someone ask, Sample images of woodshield all in one (Send only asked product is woodshield all in one )",
-      "attachments": [
-        {
-          "id": "att_1797582368701",
-          "originalName": "AIO Dark teak.jpeg",
-          "storedName": "1797582366901_AIO_Dark_teak.jpeg",
-          "mimeType": "image/jpeg",
-          "size": 129040,
-          "extractedText": "WYNDCOTT"
-        },
-        {
-          "id": "att_1797582374920",
-          "originalName": "AIO Dark Walnut.jpeg",
-          "storedName": "1797582373098_AIO_Dark_Walnut.jpeg",
-          "mimeType": "image/jpeg",
-          "size": 102580,
-          "extractedText": "Based on the image provided, there is no text describing product names, specifications, prices, contact details, or other informational facts, except for a timestamp in the bottom left corner:\n\n* **Timestamp:** `2026/02/19 14:06`"
-        }
-      ],
-      "updatedAt": "2026-12-18T08:28:04.544Z"
-    },
-    {
       "id": "k_1797574253886",
       "category": "Instructions",
       "topic": "Instructions",
@@ -81,5 +56,5 @@
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-18T08:32:37.091Z"
+  "lastSyncedAt": "2026-12-18T08:56:21.251Z"
 }
