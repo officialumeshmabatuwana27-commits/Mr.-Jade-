@@ -109,16 +109,9 @@
       "source": "whatsapp",
       "status": "pending",
       "createdAt": "2026-12-18T09:40:24.505Z"
-    },
-    {
-      "id": "m_1797586771115",
-      "fact": "Sales Lead - Name: Umesh, Phone: 0711684573, Location: Battaramulla, Requirement: Masoguard All In One for 100 feet cement door frame (wood look), requested samples first",
-      "source": "whatsapp",
-      "status": "pending",
-      "createdAt": "2026-12-18T09:39:31.115Z"
     }
   ],
-  "lastSyncedAt": "2026-12-21T06:11:44.824Z",
+  "lastSyncedAt": "2026-12-21T06:11:48.707Z",
   "salesReps": [
     {
       "id": "rep_1797588450906",
