@@ -116,16 +116,9 @@
       "source": "whatsapp",
       "status": "pending",
       "createdAt": "2026-12-18T09:39:31.115Z"
-    },
-    {
-      "id": "m_1797586745028",
-      "fact": "Sales Lead - Name: Umesh, Phone: 0711684573, Location: Battaramulla, Requirement: JADE Masoguard All In One for 100 feet cement door frame (wood look)",
-      "source": "whatsapp",
-      "status": "pending",
-      "createdAt": "2026-12-18T09:39:05.028Z"
     }
   ],
-  "lastSyncedAt": "2026-12-21T06:11:42.656Z",
+  "lastSyncedAt": "2026-12-21T06:11:44.824Z",
   "salesReps": [
     {
       "id": "rep_1797588450906",
