@@ -98,12 +98,13 @@
       "id": "k_welcome",
       "category": "General",
       "topic": "Introduction",
-      "content": "I am Mr. Jade. Please ask your question.",
-      "updatedAt": "2026-12-17T11:09:27.494Z"
+      "content": "Hello! I am Mr. Jade, your support assistant. Please feel free to ask your question, and I will be more than happy to help you!",
+      "updatedAt": "2026-12-21T06:15:10.960Z",
+      "attachments": []
     }
   ],
   "learnedMemories": [],
-  "lastSyncedAt": "2026-12-21T06:11:52.233Z",
+  "lastSyncedAt": "2026-12-21T06:15:11.457Z",
   "salesReps": [
     {
       "id": "rep_1797588450906",
