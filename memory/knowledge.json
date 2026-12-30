@@ -127,8 +127,16 @@
       "attachments": []
     }
   ],
-  "learnedMemories": [],
-  "lastSyncedAt": "2026-12-21T11:04:53.509Z",
+  "learnedMemories": [
+    {
+      "id": "m_1798610734143",
+      "fact": "Sales Lead - Product: JADE Woodshield All In One 4L (1), Area: Elpitiya",
+      "source": "whatsapp",
+      "status": "pending",
+      "createdAt": "2026-12-30T06:05:34.143Z"
+    }
+  ],
+  "lastSyncedAt": "2026-12-30T06:05:35.080Z",
   "salesReps": [
     {
       "id": "rep_1797843418439",
